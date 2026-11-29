@@ -12,7 +12,7 @@ void DFS_recursive(int current, int n, int visited[]) {
         printf("- %d ", current);
     }
     for (int i = 1; i <= n; i++) {
-        if (arr[current][i] == 1 && !visited[i]) {
+        if (adj[current][i] == 1 && !visited[i]) {
             DFS_recursive(i, n, visited);
         }
     }
