@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h> //for memset
 #include "graph.h"
 
 /* 공용 전역 변수 정의 */
