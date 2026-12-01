@@ -5,7 +5,8 @@
 #define INF  1000000000
 
 /* 인접 행렬: adj[i][j] = 가중치 (0이면 간선 없음). 탐방에선 0/비0으로 사용. */
-extern int adj[MAXV + 1][MAXV + 1];
+extern int GraphMatrix_1[MAXV + 1][MAXV + 1];
+extern int GraphMatrix_2[MAXV + 1][MAXV + 1];
 extern int n;             /* 현재 그래프의 정점 수 */
 
 /* 과제 지정 함수명 — 각 파일에서 구현 */

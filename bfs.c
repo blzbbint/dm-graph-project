@@ -27,7 +27,7 @@ void DM_BFS(int start) {
 
         /* 인접 행렬에서 작은 번호의 정점부터 확인한다. */
         for (int next = 1; next <= n; next++) {
-            if (adj[current][next] != 0 && !visited[next]) {
+            if (GraphMatrix_1[current][next] != 0 && !visited[next]) {
                 visited[next] = 1;
                 queue[rear++] = next;
             }

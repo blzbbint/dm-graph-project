@@ -45,8 +45,8 @@ void DM_SP(int start) {
 
         /* 3. w를 거쳐 가는 경로가 더 짧으면 갱신 (< 만 사용) */
         for (int v = 1; v <= n; v++) {
-            if (!done[v] && adj[w][v] != 0 && dist[w] + adj[w][v] < dist[v]) {
-                dist[v] = dist[w] + adj[w][v];
+            if (!done[v] && GraphMatrix_2[w][v] != 0 && dist[w] + GraphMatrix_2[w][v] < dist[v]) {
+                dist[v] = dist[w] + GraphMatrix_2[w][v];
                 prev[v] = w;
             }
         }
