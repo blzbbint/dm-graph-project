@@ -1,17 +1,12 @@
 #include <stdio.h>
 #include "graph.h"
 
-/* Dijkstra — 최소 힙(우선순위 큐) + 인접 리스트 버전
+/* Dijkstra — 최소 힙(우선순위 큐)
  * - GraphMatrix_2[i][j] = 가중치 (0이면 간선 없음), 정점 번호 1..n
  * - 힙은 (거리, 정점번호) 순으로 비교 → 거리가 같으면 작은 번호 먼저 꺼냄
  * - 갱신은 < 일 때만 → 거리가 같으면 먼저 찾은 경로 유지
  * - 도달 여부는 reach[]로 따로 관리 → 거리가 INF와 같아도 정상 처리
- * - 시간복잡도: O((V + E) log E) */
-
-/* ---------- 인접 리스트 ---------- */
-static int adjTo[MAXV + 1][MAXV];     /* adjTo[u][k]  = u의 k번째 이웃 */
-static int adjW[MAXV + 1][MAXV];      /* adjW[u][k]   = 그 간선의 가중치 */
-static int deg[MAXV + 1];             /* u의 이웃 수 */
+ * - 시간복잡도: O(V^2 + E log E) */
 
 /* ---------- 최단 경로 정보 ---------- */
 static long long dist[MAXV + 1];      /* 시작점에서의 최단 거리 */
@@ -67,17 +62,12 @@ static void print_path(int v) {                   /* start → ... → v 순서�
 }
 
 void DM_SP(int start) {
-    /* 1. 행렬 → 인접 리스트 */
+    /* 1. 최단 경로 정보 초기화 */
     for (int u = 1; u <= n; u++) {
-        deg[u] = 0;
-        for (int v = 1; v <= n; v++) {
-            if (GraphMatrix_2[u][v] != 0) {
-                adjTo[u][deg[u]] = v;
-                adjW[u][deg[u]] = GraphMatrix_2[u][v];
-                deg[u]++;
-            }
-        }
-        dist[u] = 0; prev[u] = 0; reach[u] = 0; done[u] = 0;
+        dist[u] = 0;
+        prev[u] = 0;
+        reach[u] = 0;
+        done[u] = 0;
     }
 
     /* 2. 시작점을 힙에 넣고 시작 */
@@ -92,9 +82,12 @@ void DM_SP(int start) {
         done[w] = 1;
 
         /* 3. w의 이웃 v에 대해 더 짧은 경로가 있으면 갱신 (< 만 사용) */
-        for (int k = 0; k < deg[w]; k++) {
-            int v = adjTo[w][k];
-            long long nd = dist[w] + adjW[w][k];
+        for (int v = 1; v <= n; v++) {
+            if (GraphMatrix_2[w][v] == 0)
+                continue;
+
+            long long nd = dist[w] + GraphMatrix_2[w][v];
+
             if (!done[v] && (!reach[v] || nd < dist[v])) {
                 reach[v] = 1;
                 dist[v] = nd;
