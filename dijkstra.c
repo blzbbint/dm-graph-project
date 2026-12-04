@@ -15,48 +15,69 @@ static int reach[MAXV + 1];           /* 1 = 도달 가능 */
 static int done[MAXV + 1];            /* 1 = 최단 거리 확정 */
 
 /* ---------- 최소 힙 ---------- */
-typedef struct { long long d; int v; } Node;
+typedef struct {
+    long long d;
+    int v;
+} Node;
+
 static Node heap[MAXV * MAXV + 2];
 static int hsize;
 
-static int less(Node a, Node b) {                 /* a가 b보다 먼저 나와야 하면 1 */
+static int less(Node a, Node b) {     /* a가 b보다 먼저 나와야 하면 1 */
     return a.d < b.d || (a.d == b.d && a.v < b.v);
 }
 
 static void swap(int i, int j) {
-    Node t = heap[i]; heap[i] = heap[j]; heap[j] = t;
+    Node t = heap[i];
+    heap[i] = heap[j];
+    heap[j] = t;
 }
 
-static void push(long long d, int v) {            /* 맨 끝에 넣고 위로 올림 */
+static void push(long long d, int v) {    /* 맨 끝에 넣고 위로 올림 */
     int i = ++hsize;
-    heap[i].d = d; heap[i].v = v;
+    heap[i].d = d;
+    heap[i].v = v;
+
     while (i > 1 && less(heap[i], heap[i / 2])) {
         swap(i, i / 2);
         i /= 2;
     }
 }
 
-static Node pop(void) {                           /* 루트를 꺼내고 끝 원소를 아래로 내림 */
+static Node pop(void) {                   /* 루트를 꺼내고 끝 원소를 아래로 내림 */
     Node top = heap[1];
     heap[1] = heap[hsize--];
+
     int i = 1;
+
     while (1) {
-        int l = 2 * i, r = 2 * i + 1, m = i;
-        if (l <= hsize && less(heap[l], heap[m])) m = l;
-        if (r <= hsize && less(heap[r], heap[m])) m = r;
-        if (m == i) break;
+        int l = 2 * i;
+        int r = 2 * i + 1;
+        int m = i;
+
+        if (l <= hsize && less(heap[l], heap[m]))
+            m = l;
+
+        if (r <= hsize && less(heap[r], heap[m]))
+            m = r;
+
+        if (m == i)
+            break;
+
         swap(i, m);
         i = m;
     }
+
     return top;
 }
 
 /* ---------- 경로 출력 (재귀) ---------- */
-static void print_path(int v) {                   /* start → ... → v 순서로 출력 */
-    if (prev[v] == 0) {                           /* 시작점 */
+static void print_path(int v) {       /* start → ... → v 순서로 출력 */
+    if (prev[v] == 0) {               /* 시작점 */
         printf("%d", v);
         return;
     }
+
     print_path(prev[v]);
     printf(" - %d", v);
 }
@@ -78,10 +99,13 @@ void DM_SP(int start) {
     while (hsize > 0) {
         Node cur = pop();
         int w = cur.v;
-        if (done[w]) continue;                    /* 이미 확정된 정점의 옛날 항목은 무시 */
+
+        if (done[w])
+            continue;                 /* 이미 확정된 정점의 옛날 항목은 무시 */
+
         done[w] = 1;
 
-        /* 3. w의 이웃 v에 대해 더 짧은 경로가 있으면 갱신 (< 만 사용) */
+        /* 3. w의 인접 정점을 탐색하고 더 짧은 경로가 있으면 갱신 */
         for (int v = 1; v <= n; v++) {
             if (GraphMatrix_2[w][v] == 0)
                 continue;
@@ -99,11 +123,15 @@ void DM_SP(int start) {
 
     /* 4. 출력 */
     printf("시작점: %d\n", start);
+
     for (int v = 1; v <= n; v++) {
-        if (v == start) continue;
+        if (v == start)
+            continue;
+
         if (!reach[v]) {
             printf("정점 [%d]: 도달 불가\n", v);
-        } else {
+        }
+        else {
             printf("정점 [%d]: ", v);
             print_path(v);
             printf(", 길이: %lld\n", dist[v]);

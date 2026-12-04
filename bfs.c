@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include "graph.h"
 
@@ -8,7 +9,7 @@ typedef struct {
     int rear;
 } Queue;
 
-/* 큐 초기화 */
+/* 큐 초기화(initialize) */
 static void initQueue(Queue *q) {
     q->front = 0;
     q->rear = 0;
@@ -32,7 +33,7 @@ static int dequeue(Queue *q) {
     return value;
 }
 
-/* 너비 우선 탐색 */
+/* 큐를 이용해 시작점에서 가까운 정점부터 방문 */
 void DM_BFS(int start) {
     int visited[MAXV + 1] = {0};
     Queue q;
@@ -43,25 +44,22 @@ void DM_BFS(int start) {
 
     initQueue(&q);
 
-    /* 시작 정점을 큐에 삽입 */
+    /* 큐에 넣을 때 방문 표시를 해서 중복으로 들어가지 않게함 */
     visited[start] = 1;
     enqueue(&q, start);
 
     while (!isEmpty(&q)) {
         int current = dequeue(&q);
 
-        /* 첫 정점 앞에는 구분자를 출력하지 않음 */
+        /* 첫 정점 앞에는 구분자(-)를 출력하지 않음 */
         if (q.front > 1) {
             printf(" - ");
         }
-
         printf("%d", current);
 
-        /* 인접 정점을 오름차순으로 탐색 */
+        /* 인접 행렬에서 작은 번호의 정점부터 확인 */
         for (int next = 1; next <= n; next++) {
-            if (GraphMatrix_1[current][next] != 0 &&
-                !visited[next]) {
-
+            if (GraphMatrix_1[current][next] != 0 && !visited[next]) {
                 visited[next] = 1;
                 enqueue(&q, next);
             }
@@ -70,3 +68,4 @@ void DM_BFS(int start) {
 
     printf("\n");
 }
+
