@@ -2,9 +2,9 @@
 #include <string.h>
 #include "graph.h"
 
+int visited[MAXV + 1];
 /* DFS에서 사용할 스택 */
 static int stack[MAXV * MAXV];
-static int visited[MAXV + 1];
 static int top = -1;
 static int first;
 
