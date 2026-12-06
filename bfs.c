@@ -34,7 +34,7 @@ static int dequeue(Queue *q) {
 
 /* 큐를 이용해 시작점에서 가까운 정점부터 방문 */
 void DM_BFS(int start) {
-    int visited[MAXV + 1] = {0};
+    memset(visited, 0, sizeof(visited));
     Queue q;
 
     if (n < 1 || n > MAXV || start < 1 || start > n) {
