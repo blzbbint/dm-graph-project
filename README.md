@@ -8,29 +8,29 @@
 ## 빌드 / 실행
 ```
 make
-./dm_graph
+./graph
 ```
 
 ## 파일 구조
 | 파일 | 내용 | 담당 브랜치 |
 |---|---|---|
 | `graph.h` | 공용 선언 (인접 행렬, 함수 원형) | - |
-| `dfs.c` | `DM_DFS` | feat/dfs |
-| `bfs.c` | `DM_BFS` | feat/bfs |
-| `dijkstra.c` | `DM_Dijkstra` | feat/dijkstra |
+| `dfs.c` | `DFS` | feat/dfs |
+| `bfs.c` | `BFS` | feat/bfs |
+| `dijkstra.c` | `Dijkstra` | feat/dijkstra |
 | `graph.c` | 입력 파싱 + `main` | feat/io |
 | `input1.txt` | DFS/BFS 입력 (시작점 1) | feat/testdata |
 | `input2.txt` | Dijkstra 입력 (시작점 1, 양의 정수 가중치) | feat/testdata |
 
 ## 필수 함수명 (과제 지정)
-`DM_DFS` · `DM_BFS` · `DM_Dijkstra`
+`DFS` · `BFS` · `Dijkstra`
 
 ## 팀
 | 이름 | 담당 |
 |---|---|
 | 바상체렝 | dijkstra |
-| 정태욱  | DM_DFS|
-| 임태영  | DM_BFS|
+| 정태욱  | DFS|
+| 임태영  | BFS|
 | 반주오  | graph<io>|
 | 이민혁  | debugging|
 

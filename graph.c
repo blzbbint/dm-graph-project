@@ -127,9 +127,9 @@ int main(void) {
                 printf("그래프 [%d]\n", count);
                 printf("----------------------------\n");
 
-                DM_DFS(1);
+                DFS(1);
                 printf("너비 우선 탐색\n");
-                DM_BFS(1);
+                BFS(1);
 
                 printf("============================\n\n");
 
@@ -145,7 +145,7 @@ int main(void) {
                 printf("그래프 [%d]\n", count);
                 printf("----------------------------\n");
 
-                DM_Dijkstra(1);
+                Dijkstra(1);
 
                 printf("============================\n\n");
             }

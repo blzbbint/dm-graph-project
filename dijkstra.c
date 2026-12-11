@@ -82,7 +82,7 @@ static void print_path(int v) {       /* start → ... → v 순서로 출력 */
     printf(" - %d", v);
 }
 
-void DM_Dijkstra(int start) {
+void Dijkstra(int start) {
     /* 1. 최단 경로 정보 초기화 */
     for (int u = 1; u <= n; u++) {
         dist[u] = 0;

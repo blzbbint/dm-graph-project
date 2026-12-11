@@ -28,7 +28,7 @@ static int pop(void) {
 }
 
 /* 깊이 우선 탐색 */
-void DM_DFS(int start) {
+void DFS(int start) {
     if (n < 1 || n > MAXV || start < 1 || start > n) {
         return;
     }
