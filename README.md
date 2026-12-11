@@ -17,13 +17,13 @@ make
 | `graph.h` | 공용 선언 (인접 행렬, 함수 원형) | - |
 | `dfs.c` | `DM_DFS` | feat/dfs |
 | `bfs.c` | `DM_BFS` | feat/bfs |
-| `dijkstra.c` | `DM_SP` | feat/dijkstra |
+| `dijkstra.c` | `DM_Dijkstra` | feat/dijkstra |
 | `graph.c` | 입력 파싱 + `main` | feat/io |
 | `input1.txt` | DFS/BFS 입력 (시작점 1) | feat/testdata |
 | `input2.txt` | Dijkstra 입력 (시작점 1, 양의 정수 가중치) | feat/testdata |
 
 ## 필수 함수명 (과제 지정)
-`DM_DFS` · `DM_BFS` · `DM_SP`
+`DM_DFS` · `DM_BFS` · `DM_Dijkstra`
 
 ## 팀
 | 이름 | 담당 |
